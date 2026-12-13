@@ -91,7 +91,7 @@ START -> chat_node -> (needs a tool?) -> tools -> back to chat_node
 | Friendly message if OpenAI fails | E.g. when credits run out, visitors see a short message, not a red error box. |
 | Today's date in the instructions | So "what's the date?" works without a web search. |
 | Session-only memory | `InMemorySaver` + `st.session_state`: each visitor sees only their own chats. |
-| AI chat titles, Lumi name, orange theme | A cleaner, friendlier screen. |
+| AI chat titles, Lumi name, orange theme, Nunito font, welcome message | A cleaner, friendlier screen for new visitors. |
 | Simpler, commented code | Easy to study and explain in interviews. |
 
 ---

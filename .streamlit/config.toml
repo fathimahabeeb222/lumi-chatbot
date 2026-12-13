@@ -5,7 +5,7 @@ primaryColor = "#F97316"             # orange: buttons, links, highlights
 backgroundColor = "#FFFBF5"          # main page (cream)
 secondaryBackgroundColor = "#FFEDD5" # input boxes and cards (peach)
 textColor = "#431407"                # dark brown text
-font = "sans serif"
+font = "Nunito:https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap"  # rounded, friendly Google font
 baseRadius = "medium"                # rounded corners
 
 [theme.sidebar]

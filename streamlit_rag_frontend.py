@@ -90,7 +90,7 @@ if pdf_files:
     for pdf in pdf_files:
         st.sidebar.success(f"📄 {pdf['filename']} ({pdf['pages']} pages)")
 else:
-    st.sidebar.info("No PDF indexed yet.")
+    st.sidebar.caption("No PDFs yet. Upload one to ask about it.")
 
 uploaded_pdf = st.sidebar.file_uploader("Upload a PDF for this chat", type=["pdf"])
 if uploaded_pdf and uploaded_pdf.name not in [pdf["filename"] for pdf in pdf_files]:
@@ -103,17 +103,31 @@ if uploaded_pdf and uploaded_pdf.name not in [pdf["filename"] for pdf in pdf_fil
     st.rerun()  # refresh so the new PDF shows in the list
 
 # This visitor's chats, newest at the top. Clicking one opens it.
-st.sidebar.subheader("Your chats")
-for past_id in reversed(st.session_state["my_chats"]):
-    if st.sidebar.button(chat_title(past_id), key=past_id):
-        open_chat(past_id)
-        st.rerun()
+# Only chats that have a title (i.e. at least one message) are listed.
+titled_chats = [c for c in reversed(st.session_state["my_chats"]) if get_thread_title(c)]
+if titled_chats:
+    st.sidebar.subheader("Your chats")
+    for past_id in titled_chats:
+        if st.sidebar.button(chat_title(past_id), key=past_id):
+            open_chat(past_id)
+            st.rerun()
 
 
 # =====================================================================
 # MAIN CHAT AREA
 # =====================================================================
-st.title(chat_title(thread_id))  # the current chat's name, e.g. "Planning a Paris Trip"
+if st.session_state["message_history"]:
+    st.title(chat_title(thread_id))  # the current chat's name, e.g. "Planning a Paris Trip"
+else:
+    # Empty chat: show a short welcome so new visitors know what Lumi can do.
+    st.title("Hi, I'm Lumi ✨")
+    st.markdown(
+        "I can answer questions about **your PDFs** and **search the web** for you.\n\n"
+        "**Try asking:**\n"
+        "- What's the latest news about ISRO?\n"
+        "- Explain what RAG is in simple words\n"
+        "- Upload a PDF in the sidebar, then ask: *Summarise this document*"
+    )
 
 # Show the messages so far
 for message in st.session_state["message_history"]:
