@@ -88,6 +88,7 @@ START -> chat_node -> (needs a tool?) -> tools -> back to chat_node
 | Model from `.env` (`LLM_MODEL`) | Change the model without touching code (now `gpt-6-luna`). |
 | `message_text()` helper | New OpenAI models send replies in small labelled pieces. This keeps only the text. |
 | Tool errors don't crash the app | If web search fails, the AI is told and carries on. |
+| Friendly message if OpenAI fails | E.g. when credits run out, visitors see a short message, not a red error box. |
 | Today's date in the instructions | So "what's the date?" works without a web search. |
 | Session-only memory | `InMemorySaver` + `st.session_state`: each visitor sees only their own chats. |
 | AI chat titles, Lumi name, orange theme | A cleaner, friendlier screen. |

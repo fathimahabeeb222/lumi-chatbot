@@ -26,6 +26,12 @@ from ui_style import apply_style
 st.set_page_config(page_title="Lumi", page_icon="✨")
 apply_style()
 
+# Shown instead of a red error box if OpenAI fails (e.g. the API credits run out).
+ERROR_MESSAGE = (
+    "Lumi can't answer right now (the demo's AI credits may have run out). "
+    "Please try again later."
+)
+
 
 # =====================================================================
 # HELPER FUNCTIONS
@@ -88,8 +94,12 @@ else:
 
 uploaded_pdf = st.sidebar.file_uploader("Upload a PDF for this chat", type=["pdf"])
 if uploaded_pdf and uploaded_pdf.name not in [pdf["filename"] for pdf in pdf_files]:
-    with st.sidebar.status("Indexing PDF…"):
-        ingest_pdf(uploaded_pdf.getvalue(), thread_id, uploaded_pdf.name)
+    try:
+        with st.sidebar.status("Indexing PDF…"):
+            ingest_pdf(uploaded_pdf.getvalue(), thread_id, uploaded_pdf.name)
+    except Exception:
+        st.sidebar.error(ERROR_MESSAGE)
+        st.stop()  # stop here instead of crashing
     st.rerun()  # refresh so the new PDF shows in the list
 
 # This visitor's chats, newest at the top. Clicking one opens it.
@@ -133,7 +143,11 @@ if user_input:
                 if isinstance(chunk, AIMessage):
                     yield message_text(chunk)
 
-        ai_answer = st.write_stream(answer_stream())
+        try:
+            ai_answer = st.write_stream(answer_stream())
+        except Exception:
+            st.error(ERROR_MESSAGE)
+            st.stop()  # stop here instead of crashing
 
     # 3. Remember the answer
     st.session_state["message_history"].append({"role": "assistant", "content": ai_answer})
