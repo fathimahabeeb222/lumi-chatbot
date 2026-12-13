@@ -1,0 +1,13 @@
+# App colours (Warm sunset theme). Streamlit reads this file automatically.
+[theme]
+base = "light"
+primaryColor = "#F97316"             # orange: buttons, links, highlights
+backgroundColor = "#FFFBF5"          # main page (cream)
+secondaryBackgroundColor = "#FFEDD5" # input boxes and cards (peach)
+textColor = "#431407"                # dark brown text
+font = "sans serif"
+baseRadius = "medium"                # rounded corners
+
+[theme.sidebar]
+backgroundColor = "#FFEDD5"
+textColor = "#7C2D12"

@@ -1,0 +1,14 @@
+# Secret keys: never upload
+.env
+
+# My private planning notes
+CLAUDE.md
+
+# Python's own working files
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Mac system file
+.DS_Store
